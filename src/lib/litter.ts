@@ -1,5 +1,5 @@
-/** Helpers for the "sold litter" album (mariage.litterSold in Studio): once every puppy has
- * found a family, the per-puppy cards give way to one shuffled gallery of the litter. */
+/** Helpers for the litter album: shown on every litter page below the puppy cards, and on its
+ * own once the litter is marked fully placed (mariage.litterSold in Studio). */
 
 interface PuppyLike {
   title?: string;

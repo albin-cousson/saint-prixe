@@ -45,9 +45,9 @@ export default defineType({
     defineField({name: 'litterDate', title: 'Date de naissance des chiots', type: 'date'}),
     defineField({
       name: 'litterSold',
-      title: 'Portée entièrement placée',
+      title: 'Portée entièrement adoptée',
       description:
-        'À cocher quand tous les chiots ont rejoint leur famille. Sur le site, les fiches chiots (statuts, bouton Réserver) laissent place à un album photo de la portée, et la carte de la page Nos Portées affiche un aperçu de cet album.',
+        "À cocher quand tous les chiots ont rejoint leur famille. Sur la page de la portée, les fiches chiots disparaissent et seul l'album photo de la portée reste affiché ; la carte de la page Nos Portées affiche un aperçu de cet album.",
       type: 'boolean',
       initialValue: false,
       options: {layout: 'checkbox'},
@@ -56,7 +56,7 @@ export default defineType({
       name: 'gallery',
       title: 'Album de la portée (photos et vidéos)',
       description:
-        "Affiché sur le site uniquement quand la case « Portée entièrement placée » est cochée. Les photos de chaque chiot lié à ce mariage y sont ajoutées automatiquement : n'ajoutez ici que des photos ou vidéos supplémentaires.",
+        "Affiché sur la page de la portée, sous les fiches chiots (ou seul, une fois la case « Portée entièrement adoptée » cochée). Les photos de chaque chiot lié à ce mariage y sont ajoutées automatiquement : n'ajoutez ici que des photos ou vidéos supplémentaires.",
       type: 'array',
       of: galleryOf,
     }),
@@ -67,7 +67,7 @@ export default defineType({
     prepare: ({title, media, litterSold}) => ({
       title,
       media,
-      subtitle: litterSold ? 'Portée entièrement placée' : undefined,
+      subtitle: litterSold ? 'Portée entièrement adoptée' : undefined,
     }),
   },
 })
