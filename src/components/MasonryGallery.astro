@@ -1,5 +1,6 @@
 ---
 import { urlFor } from '../lib/sanity/image';
+import { videoPreviewSrc } from '../lib/video';
 
 /** The Portfolio masonry (photos + videos, lightbox on photos). Shared with the "sold litter"
  * album on /nos-portees so both stay visually identical. Items are Sanity gallery entries
@@ -18,7 +19,7 @@ const { items, altPrefix } = Astro.props;
     return item._type === 'file' ? (
       item.url && (
         <video
-          src={item.url}
+          src={videoPreviewSrc(item.url)}
           controls
           preload="metadata"
           class="w-full block bg-ink break-inside-avoid [transform:translateZ(0)]"

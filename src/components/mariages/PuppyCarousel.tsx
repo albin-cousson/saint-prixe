@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import { isAvailable, formatDateFr } from '../../lib/status';
+import { videoPreviewSrc } from '../../lib/video';
 
 interface MediaItem {
   type: 'image' | 'video';
@@ -51,7 +52,7 @@ export default function PuppyCarousel({ title, gender, color, birthDate, status,
             <div key={i} className="w-full h-full shrink-0">
               {item.url && item.type === 'video' ? (
                 <video
-                  src={item.url}
+                  src={videoPreviewSrc(item.url)}
                   controls
                   preload="metadata"
                   className={`w-full h-full object-contain bg-ink ${!ok ? 'grayscale opacity-65' : ''}`}
