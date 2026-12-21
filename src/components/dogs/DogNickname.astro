@@ -12,21 +12,25 @@ const fontHref = 'https://fonts.googleapis.com/css2?family=Great+Vibes&display=s
 <link rel="stylesheet" href={fontHref} media="print" onload="this.onload=null;this.media='all'" />
 <noscript><link rel="stylesheet" href={fontHref} /></noscript>
 
-<p class="nickname mt-2 md:mt-3">
-  <span class="sr-only">Surnom : </span>
-  <span class="nickname-text">{nickname}</span>
-  <svg class="nickname-stroke" viewBox="0 0 200 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
-    <path
-      d="M3 9C40 2 78 2 112 6s58 5 85-3"
-      pathLength="1"
-      stroke="currentColor"
-      stroke-width="1.6"
-      stroke-linecap="round"
-      vector-effect="non-scaling-stroke"></path>
-  </svg>
-</p>
+<div class="nickname-box mt-2 md:mt-3">
+  <p class="nickname" style={`--chars: ${nickname.length}`}>
+    <span class="sr-only">Surnom : </span>
+    <span class="nickname-text">{nickname}</span>
+    <svg class="nickname-stroke" viewBox="0 0 200 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        d="M3 9C40 2 78 2 112 6s58 5 85-3"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        vector-effect="non-scaling-stroke"></path>
+    </svg>
+  </p>
+</div>
 
 <style>
+  .nickname-box {
+    container-type: inline-size;
+  }
   .nickname {
     display: inline-block;
     max-width: 100%;
@@ -37,7 +41,9 @@ const fontHref = 'https://fonts.googleapis.com/css2?family=Great+Vibes&display=s
     display: block;
     padding: 0 0.2em;
     font-family: 'Great Vibes', var(--font-display);
-    font-size: clamp(2.1rem, 8vw, 3.75rem);
+    /* Long nicknames shrink to stay on one line: a Great Vibes character averages ~0.42em,
+       so this is the size at which --chars of them fill the caption's width. */
+    font-size: max(1.25rem, min(clamp(2.1rem, 8vw, 3.75rem), 100cqi / (var(--chars) * 0.42 + 0.4)));
     line-height: 1.1;
     overflow-wrap: anywhere;
     text-shadow: 0 2px 12px rgb(0 0 0 / 0.55);
@@ -53,9 +59,8 @@ const fontHref = 'https://fonts.googleapis.com/css2?family=Great+Vibes&display=s
     .nickname-text {
       animation: nickname-write 1s 0.3s ease-out backwards;
     }
-    .nickname-stroke path {
-      stroke-dasharray: 1;
-      animation: nickname-underline 0.6s 1.1s ease-out backwards;
+    .nickname-stroke {
+      animation: nickname-write 0.6s 1.1s ease-out backwards;
     }
   }
   @keyframes nickname-write {
@@ -64,16 +69,6 @@ const fontHref = 'https://fonts.googleapis.com/css2?family=Great+Vibes&display=s
     }
     to {
       clip-path: inset(-30% -10% -30% -10%);
-    }
-  }
-  @keyframes nickname-underline {
-    from {
-      stroke-dashoffset: 1;
-      opacity: 0;
-    }
-    to {
-      stroke-dashoffset: 0;
-      opacity: 1;
     }
   }
 </style>
