@@ -28,6 +28,14 @@ export default defineType({
       options: {list: ['Mâle', 'Femelle']},
       description: 'Laisser vide si non confirmé plutôt que de deviner.',
     }),
+    defineField({
+      name: 'nickname',
+      title: 'Surnom',
+      type: 'string',
+      description:
+        'Facultatif — le petit nom du chien à la maison. Affiché sur sa fiche, juste sous le sexe. Laisser vide pour ne rien afficher.',
+      validation: (Rule) => Rule.max(30).warning('Un surnom court (30 caractères maximum) s\'affiche mieux sur mobile.'),
+    }),
     defineField({name: 'birthDate', title: 'Date de naissance', type: 'date'}),
     defineField({name: 'deathDate', title: 'Date de décès', type: 'date', description: 'Laisser vide si le chien est toujours parmi nous.'}),
     defineField({
